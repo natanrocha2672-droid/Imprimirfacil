@@ -1,25 +1,20 @@
-FROM evoapicloud/evolution-api:v1.8.4
+FROM node:20-bookworm-slim
 
-ENV SERVER_TYPE=http
+ENV NODE_ENV=production
 ENV SERVER_PORT=8080
-ENV DATABASE_ENABLED=false
-ENV CACHE_REDIS_ENABLED=false
-ENV CACHE_LOCAL_ENABLED=true
-ENV DEL_INSTANCE=false
-ENV LOG_LEVEL=ERROR,WARN,INFO
-ENV TELEMETRY_ENABLED=false
+ENV SESSION_DIR=/tmp/lightia-whatsapp-sessions
 
-# WhatsApp/Baileys pairing compatibility. The bundled WA Web revision is stale
-# and WhatsApp rejects new linked devices with "Couldn't link device".
-ENV CONFIG_SESSION_PHONE_CLIENT=LightIA
-ENV CONFIG_SESSION_PHONE_NAME=Chrome
-ENV CONFIG_SESSION_PHONE_VERSION=2.3000.1045340097
-ENV QRCODE_LIMIT=30
+WORKDIR /app
 
-# Avoid history/pre-key pressure during a fresh pairing.
-ENV DATABASE_SAVE_DATA_CHATS=false
-ENV DATABASE_SAVE_DATA_CONTACTS=false
-ENV DATABASE_SAVE_DATA_HISTORIC=false
-ENV DATABASE_SAVE_DATA_LABELS=false
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY package.json ./package.json
+RUN npm install --include=dev --no-audit --no-fund \
+  && npm cache clean --force
+
+COPY server.mjs ./server.mjs
 
 EXPOSE 8080
+CMD ["node", "server.mjs"]
