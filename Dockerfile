@@ -1,4 +1,4 @@
-FROM atendai/evolution-api:v2.2.3
+FROM evoapicloud/evolution-api:v2.2.3
 
 ENV SERVER_TYPE=http
 ENV SERVER_PORT=8080
