@@ -9,4 +9,17 @@ ENV DEL_INSTANCE=false
 ENV LOG_LEVEL=ERROR,WARN,INFO
 ENV TELEMETRY_ENABLED=false
 
+# WhatsApp/Baileys pairing compatibility. The bundled WA Web revision is stale
+# and WhatsApp rejects new linked devices with "Couldn't link device".
+ENV CONFIG_SESSION_PHONE_CLIENT=LightIA
+ENV CONFIG_SESSION_PHONE_NAME=Chrome
+ENV CONFIG_SESSION_PHONE_VERSION=2.3000.1045340097
+ENV QRCODE_LIMIT=30
+
+# Avoid history/pre-key pressure during a fresh pairing.
+ENV DATABASE_SAVE_DATA_CHATS=false
+ENV DATABASE_SAVE_DATA_CONTACTS=false
+ENV DATABASE_SAVE_DATA_HISTORIC=false
+ENV DATABASE_SAVE_DATA_LABELS=false
+
 EXPOSE 8080
